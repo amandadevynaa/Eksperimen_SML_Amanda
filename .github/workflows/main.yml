@@ -41,4 +41,4 @@ jobs:
       with:
         name: processed-data
         path: |
-          preprocessing/iris_preprosesing.csv
+          preprocessing/iris_preprocessing.csv

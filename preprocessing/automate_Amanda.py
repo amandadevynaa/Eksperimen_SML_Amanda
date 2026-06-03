@@ -157,7 +157,9 @@ def preprocess_iris(file_path):
     print("\n" + "="*60)
     print("MENYIMPAN HASIL")
     print("="*60)
-    output_file = "preprocessing/iris_preprocessing.csv"
+    output_dir = Path(__file__).resolve().parent
+    output_dir.mkdir(parents=True, exist_ok=True)
+    output_file = output_dir / "iris_preprocessing.csv"
     df.to_csv(output_file, index=False)
     print(f"Data hasil preprocessing disimpan ke: {output_file}")
     print(f"Shape akhir: {df.shape}")
