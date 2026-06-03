@@ -1,0 +1,44 @@
+name: ML Pipeline
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'Iris.csv'
+      - 'preprocessing/**'
+  pull_request:
+    branches: [ main ]
+    paths:
+      - 'Iris.csv'
+      - 'preprocessing/**'
+  workflow_dispatch:
+
+jobs:
+  preprocess:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.12.7'
+
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install pandas numpy scikit-learn matplotlib seaborn
+
+    - name: Run preprocessing pipeline
+      run: |
+        cd preprocessing
+        python automate_Amanda.py
+
+    - name: Upload processed data
+      uses: actions/upload-artifact@v4
+      with:
+        name: processed-data
+        path: |
+          preprocessing/iris_preprosesing.csv
